@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bioinformatics Eukaryotic Sequence Database</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <h1>Eukaryotic Sequence Analysis</h1>
+    <form method="POST">
+        <label>Sequence 1 (DNA):</label><br>
+        <textarea name="sequence1" rows="6" cols="60"></textarea><br>
+        <label>Sequence 2 (for alignment):</label><br>
+        <textarea name="sequence2" rows="6" cols="60"></textarea><br>
+        <button type="submit">Analyze</button>
+    </form>
+    {% if result %}
+        <h2>Results:</h2>
+        {% if result.alignment %}
+            <h3>Global Alignment:</h3>
+            <pre>{{ result.alignment }}</pre>
+        {% endif %}
+        <h3>Codon Usage:</h3>
+        <pre>{{ result.codon_usage }}</pre>
+        <h3>Transcription (DNA to RNA):</h3>
+        <pre>{{ result.transcription }}</pre>
+        <h3>Reverse Complement:</h3>
+        <pre>{{ result.reverse_complement }}</pre>
+        <h3>ORFs:</h3>
+        <pre>{{ result.orfs }}</pre>
+    {% endif %}
+</body>
+</html>
